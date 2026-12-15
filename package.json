@@ -1,0 +1,14 @@
+{
+  "name": "qualiloop-release-gate-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action that runs a QualiLoop release gate and fails the job when the gate does not pass.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/gate.test.js"
+  }
+}

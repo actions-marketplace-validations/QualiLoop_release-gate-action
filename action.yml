@@ -1,0 +1,59 @@
+name: QualiLoop Release Gate
+description: Run a QualiLoop release gate on your AI agent and fail the job when the gate does not pass.
+author: QualiLoop
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  api-key:
+    description: The gate's deploy token, from Release Gates, CI integration. Store it as a secret.
+    required: true
+  url:
+    description: The QualiLoop address. Set it for a self-hosted installation.
+    required: false
+    default: https://app.qualiloop.com
+  run-name:
+    description: The name of the gate run. Default is the workflow name and run number.
+    required: false
+    default: ''
+  external-ref:
+    description: What the run evaluated, such as a commit SHA or build ID. Default is the commit SHA.
+    required: false
+    default: ''
+  wait:
+    description: Wait for the decision and fail the job when it is not pass. With false, the step starts the run and ends.
+    required: false
+    default: 'true'
+  timeout-minutes:
+    description: How long to wait for the decision. Default is the gate's CI time limit, or 60 minutes when the gate does not return one.
+    required: false
+    default: ''
+  poll-seconds:
+    description: Seconds between reads of the run.
+    required: false
+    default: '15'
+
+outputs:
+  run-id:
+    description: The gate run ID, used by the API.
+  run-number:
+    description: The gate run number shown in QualiLoop.
+  status:
+    description: The run status when the step ended, for example running or completed.
+  decision:
+    description: pass, fail or cancelled once the run is completed, otherwise empty.
+  pass-percentage:
+    description: The percentage of tests that passed.
+  required-pass-percentage:
+    description: The gate's required pass percentage.
+  total-tests:
+    description: The number of tests in the run.
+  passed-tests:
+    description: The number of tests that passed.
+  failed-tests:
+    description: The number of tests that failed.
+
+runs:
+  using: node24
+  main: index.js
